@@ -23,7 +23,7 @@
   body {
     font-family: Verdana, Tahoma, Geneva, sans-serif;
     color: var(--navy);
-    min-height: 100vh;
+    min-height: 100vh; min-height: 100dvh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     overflow-x: hidden;
   }
@@ -32,6 +32,7 @@
 
   /* La "scène" Flash : taille fixe, mise à l'échelle par le script */
   .frame { position: relative; flex: none; }
+  body.is-port { justify-content: flex-start; padding-top: env(safe-area-inset-top, 0px); }
   .stage {
     position: absolute; left: 0; top: 0;
     transform-origin: 0 0;
@@ -40,7 +41,7 @@
     user-select: none;
   }
   .stage.land { width: 1000px; height: 480px; }
-  .stage.port { width: 480px; height: 860px; }
+  .stage.port { width: 480px; height: 700px; }
   .bg { position: absolute; inset: 0; display: none; }
   .land .bg.land-bg, .port .bg.port-bg { display: block; }
 
@@ -72,13 +73,13 @@
     text-shadow: 1px 1px 0 rgba(29,44,120,.35);
     text-decoration: none;
   }
-  .port .url { font-size: 12px; right: 16px; }
+  .port .url { font-size: 12px; right: 16px; top: 18px; }
 
   .speaker {
     position: absolute; width: 40px; height: 40px; background: none; border: 0; cursor: pointer;
   }
   .land .speaker { left: 30px; top: 96px; }
-  .port .speaker { left: 20px; top: 14px; }
+  .port .speaker { left: 14px; top: 10px; }
   .speaker svg { width: 100%; height: 100%; display: block; }
   .speaker .waves { display: none; }
   .speaker .mute { display: block; }
@@ -102,7 +103,7 @@
     transition: opacity .45s, transform .55s cubic-bezier(.2,.8,.2,1);
   }
   .land .star { --gh: 382px; left: 290px; width: 300px; bottom: 66px; }
-  .port .star { --gh: 370px; left: 60px; width: 300px; top: 130px; height: 370px; }
+  .port .star { --gh: 330px; left: 70px; width: 300px; top: 62px; height: 330px; }
   .port .star .shadow { transform: translateX(-50%) skewX(-42deg) scaleY(.34); }
   .star .shadow {
     position: absolute; bottom: 0; left: 50%;
@@ -124,7 +125,7 @@
     display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
   .land .mini { --gh: 118px; right: 72px; top: 44px; }
-  .port .mini { --gh: 96px; right: 26px; top: 40px; }
+  .port .mini { --gh: 84px; right: 22px; top: 40px; }
   .mini span { font: 9px Verdana, sans-serif; color: var(--soft); letter-spacing: .05em; }
   .mini:hover .guy { transform: translateY(-3px); }
 
@@ -134,7 +135,7 @@
     line-height: 1;
   }
   .land .tagline { left: 270px; width: 340px; bottom: 10px; }
-  .port .tagline { left: 0; width: 480px; top: 518px; }
+  .port .tagline { left: 0; width: 480px; top: 402px; }
   .tagline b { display: block; font-weight: 400; transition: opacity .8s, letter-spacing .8s, filter .8s; }
   .tagline small { display: block; font-size: 11px; letter-spacing: .1em; margin-top: 3px; transition: opacity .8s; }
   .tagline.swap b, .tagline.swap small { opacity: 0; letter-spacing: .5em; filter: blur(3px); }
@@ -150,7 +151,7 @@
   .panel.open { display: block; animation: pop .35s ease-out; }
   @keyframes pop { from { opacity: 0; transform: scale(.96); } }
   .land .panel { left: 292px; top: 44px; width: 408px; height: 396px; }
-  .port .panel { left: 16px; top: 76px; width: 448px; height: 470px; }
+  .port .panel { left: 16px; top: 58px; width: 448px; height: 384px; }
   .panel h2 { font: 700 22px "Hand2004", "Comic Sans MS", cursive; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin-bottom: 12px; }
   .panel .body { height: calc(100% - 46px); overflow-y: auto; padding-right: 8px; scrollbar-color: var(--soft) #e8ecf7; }
   .panel p { margin-bottom: 10px; }
@@ -239,17 +240,17 @@
       <path class="s2" d="M560 -10 C 600 80, 640 160, 650 260"/>
     </g>
   </svg>
-  <svg class="bg port-bg" viewBox="0 0 480 860" aria-hidden="true">
-    <rect width="480" height="860" fill="#c9d2ea"/>
-    <circle cx="240" cy="330" r="330" fill="#dfe5f4"/>
-    <g transform="translate(10 40) rotate(-8 140 200) scale(.95)" opacity=".42" filter="url(#grunge)">
+  <svg class="bg port-bg" viewBox="0 0 480 700" aria-hidden="true">
+    <rect width="480" height="700" fill="#c9d2ea"/>
+    <circle cx="240" cy="235" r="300" fill="#dfe5f4"/>
+    <g transform="translate(6 18) rotate(-8 140 200) scale(.82)" opacity=".42" filter="url(#grunge)">
       <path d="M142.1 29.5L139.5 37.8L138.2 45.2L135.7 60.8L138.2 60.8L139.5 60.8L138.2 62.7L134.4 69.1L138.2 71.0L140.8 75.6L142.1 86.6L142.1 93.1L143.3 97.7L149.7 106.9L154.7 121.7L157.3 127.2L161.1 119.8L167.4 129.0L178.8 156.7L183.9 163.1L196.6 167.7L201.7 171.4L202.9 174.2L204.2 177.9L206.7 183.4L206.7 185.3L209.3 186.2L215.6 182.5L218.1 182.5L224.5 186.2L234.6 196.3L239.7 200.0L246.1 201.8L263.8 201.8L274.0 204.6L275.2 204.6L277.8 207.4L277.8 206.5L276.5 207.4L276.5 212.0L276.5 212.9L274.0 224.9L274.0 228.6L275.2 230.4L275.2 233.2L271.4 235.9L271.4 240.6L272.7 245.2L274.0 248.8L276.5 252.5L274.0 251.6L271.4 252.5L270.1 254.4L272.7 258.1L274.0 259.0L247.3 275.6L242.2 282.9L243.5 284.8L244.8 286.6L247.3 288.5L247.3 292.2L246.1 294.9L243.5 298.6L241.0 306.0L230.8 318.0L225.8 326.3L224.5 331.8L224.5 349.3L223.2 354.8L220.7 372.4L222.0 388.9L222.0 392.6L215.6 391.7L205.5 387.1L189.0 374.2L187.7 373.3L178.8 369.6L168.7 368.7L148.4 371.4L150.9 376.0L140.8 377.0L138.2 377.9L135.7 381.6L137.0 384.3L135.7 388.0L131.9 388.9L128.1 394.5L123.0 396.3L92.6 398.2L86.2 400.0L81.2 385.3L74.8 377.9L53.3 372.4L44.4 368.7L38.0 362.2L26.6 347.5L35.5 343.8L43.1 335.5L46.9 326.3L40.6 323.5L44.4 319.8L46.9 314.3L52.0 301.4L54.5 297.7L58.3 294.9L59.6 290.3L58.3 282.0L55.8 280.2L48.2 279.3L45.7 277.4L44.4 273.7L45.7 271.9L46.9 270.0L46.9 266.4L46.9 263.6L48.2 260.8L50.7 259.0L49.5 256.2L49.5 254.4L48.2 251.6L45.7 251.6L43.1 252.5L40.6 251.6L39.3 250.7L34.2 248.8L31.7 247.0L31.7 246.1L31.7 238.7L30.4 235.9L22.8 219.4L20.3 215.7L15.2 212.9L11.4 212.9L7.6 211.1L5.1 204.6L2.5 197.2L1.3 190.8L3.8 186.2L7.6 183.4L3.8 179.7L5.1 177.9L5.1 177.0L6.3 175.1L6.3 172.4L15.2 173.3L11.4 167.7L3.8 162.2L0.0 160.4L1.3 154.8L14.0 133.6L15.2 130.0L15.2 127.2L17.8 124.4L20.3 120.7L22.8 118.9L27.9 118.0L30.4 115.2L34.2 107.8L33.0 105.1L30.4 101.4L30.4 94.0L33.0 91.2L40.6 88.5L43.1 85.7L43.1 81.1L43.1 75.6L43.1 70.0L45.7 66.4L50.7 61.8L52.0 59.0L53.3 55.3L54.5 46.1L55.8 42.4L60.9 36.9L74.8 31.3L79.9 25.8L82.4 17.5L83.7 10.1L86.2 5.5L93.9 4.6L100.2 0.0L101.5 2.8L102.7 7.4L105.3 12.0L109.1 12.9L110.3 13.8L114.1 14.7L121.8 12.9L125.6 11.1L126.8 9.2L130.6 8.3L134.4 12.9L135.7 17.5L135.7 23.0L137.0 27.6L142.1 29.5Z" fill="#a7b2d4"/>
     </g>
-    <g transform="translate(10 40) rotate(-8 140 200) scale(.95)" filter="url(#speckle)">
+    <g transform="translate(6 18) rotate(-8 140 200) scale(.82)" filter="url(#speckle)">
       <path d="M142.1 29.5L139.5 37.8L138.2 45.2L135.7 60.8L138.2 60.8L139.5 60.8L138.2 62.7L134.4 69.1L138.2 71.0L140.8 75.6L142.1 86.6L142.1 93.1L143.3 97.7L149.7 106.9L154.7 121.7L157.3 127.2L161.1 119.8L167.4 129.0L178.8 156.7L183.9 163.1L196.6 167.7L201.7 171.4L202.9 174.2L204.2 177.9L206.7 183.4L206.7 185.3L209.3 186.2L215.6 182.5L218.1 182.5L224.5 186.2L234.6 196.3L239.7 200.0L246.1 201.8L263.8 201.8L274.0 204.6L275.2 204.6L277.8 207.4L277.8 206.5L276.5 207.4L276.5 212.0L276.5 212.9L274.0 224.9L274.0 228.6L275.2 230.4L275.2 233.2L271.4 235.9L271.4 240.6L272.7 245.2L274.0 248.8L276.5 252.5L274.0 251.6L271.4 252.5L270.1 254.4L272.7 258.1L274.0 259.0L247.3 275.6L242.2 282.9L243.5 284.8L244.8 286.6L247.3 288.5L247.3 292.2L246.1 294.9L243.5 298.6L241.0 306.0L230.8 318.0L225.8 326.3L224.5 331.8L224.5 349.3L223.2 354.8L220.7 372.4L222.0 388.9L222.0 392.6L215.6 391.7L205.5 387.1L189.0 374.2L187.7 373.3L178.8 369.6L168.7 368.7L148.4 371.4L150.9 376.0L140.8 377.0L138.2 377.9L135.7 381.6L137.0 384.3L135.7 388.0L131.9 388.9L128.1 394.5L123.0 396.3L92.6 398.2L86.2 400.0L81.2 385.3L74.8 377.9L53.3 372.4L44.4 368.7L38.0 362.2L26.6 347.5L35.5 343.8L43.1 335.5L46.9 326.3L40.6 323.5L44.4 319.8L46.9 314.3L52.0 301.4L54.5 297.7L58.3 294.9L59.6 290.3L58.3 282.0L55.8 280.2L48.2 279.3L45.7 277.4L44.4 273.7L45.7 271.9L46.9 270.0L46.9 266.4L46.9 263.6L48.2 260.8L50.7 259.0L49.5 256.2L49.5 254.4L48.2 251.6L45.7 251.6L43.1 252.5L40.6 251.6L39.3 250.7L34.2 248.8L31.7 247.0L31.7 246.1L31.7 238.7L30.4 235.9L22.8 219.4L20.3 215.7L15.2 212.9L11.4 212.9L7.6 211.1L5.1 204.6L2.5 197.2L1.3 190.8L3.8 186.2L7.6 183.4L3.8 179.7L5.1 177.9L5.1 177.0L6.3 175.1L6.3 172.4L15.2 173.3L11.4 167.7L3.8 162.2L0.0 160.4L1.3 154.8L14.0 133.6L15.2 130.0L15.2 127.2L17.8 124.4L20.3 120.7L22.8 118.9L27.9 118.0L30.4 115.2L34.2 107.8L33.0 105.1L30.4 101.4L30.4 94.0L33.0 91.2L40.6 88.5L43.1 85.7L43.1 81.1L43.1 75.6L43.1 70.0L45.7 66.4L50.7 61.8L52.0 59.0L53.3 55.3L54.5 46.1L55.8 42.4L60.9 36.9L74.8 31.3L79.9 25.8L82.4 17.5L83.7 10.1L86.2 5.5L93.9 4.6L100.2 0.0L101.5 2.8L102.7 7.4L105.3 12.0L109.1 12.9L110.3 13.8L114.1 14.7L121.8 12.9L125.6 11.1L126.8 9.2L130.6 8.3L134.4 12.9L135.7 17.5L135.7 23.0L137.0 27.6L142.1 29.5Z" fill="#fff"/>
     </g>
     <g class="swoosh">
-      <path class="s1" d="M-10 520 C 120 600, 360 610, 490 540"/>
+      <path class="s1" d="M-10 430 C 120 500, 360 510, 490 445"/>
       <path class="s2" d="M60 -10 C 20 120, 10 220, 40 330"/>
     </g>
   </svg>
@@ -375,8 +376,10 @@
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var m = (vw < 760 || vh > vw * 1.15) ? 'port' : 'land';
     if (m !== mode) { stage.classList.remove('land', 'port'); stage.classList.add(m); mode = m; placeMenus(); }
-    var W = m === 'land' ? 1000 : 480, H = m === 'land' ? 480 : 860;
-    var s = m === 'land' ? Math.min(vw / W, (vh - 50) / H, 1.4) : Math.min(vw / W, 1.2);
+    var W = m === 'land' ? 1000 : 480, H = m === 'land' ? 480 : 700;
+    var footH = (document.querySelector('.foot') || { offsetHeight: 40 }).offsetHeight + 14;
+    var s = m === 'land' ? Math.min(vw / W, (vh - 50) / H, 1.4) : Math.min(vw / W, (vh - footH) / H, 1.2);
+    document.body.classList.toggle('is-port', m === 'port');
     stage.style.transform = 'scale(' + s + ')';
     frame.style.width = (W * s) + 'px';
     frame.style.height = (H * s) + 'px';
@@ -384,8 +387,8 @@
   function placeMenus() {
     var L = document.querySelectorAll('#menuLeft li'), R = document.querySelectorAll('#menuRight li');
     var land = mode === 'land';
-    L.forEach(function (li, i) { li.style.top = (land ? 168 + i * 52 : 584 + i * 46) + 'px'; li.style.transitionDelay = (i * .08) + 's'; });
-    R.forEach(function (li, i) { li.style.top = (land ? 214 + i * 56 : 584 + i * 46) + 'px'; li.style.transitionDelay = (.1 + i * .08) + 's'; });
+    L.forEach(function (li, i) { li.style.top = (land ? 168 + i * 52 : 450 + i * 41) + 'px'; li.style.transitionDelay = (i * .08) + 's'; });
+    R.forEach(function (li, i) { li.style.top = (land ? 214 + i * 56 : 450 + i * 41) + 'px'; li.style.transitionDelay = (.1 + i * .08) + 's'; });
   }
   window.addEventListener('resize', layout);
   layout();
