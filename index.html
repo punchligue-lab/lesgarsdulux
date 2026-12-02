@@ -357,9 +357,10 @@
   <p><a class="btn98" href="https://www.instagram.com/les_gars_du_lux/" target="_blank" rel="noopener">Écrire aux gars</a></p>
 </template>
 <template id="tpl-jeu">
-  <p><b>Le délire devient jouable.</b></p>
-  <p>Les Gars du Lux t'embarquent dans leur aventure. La suite se prépare. Et cette fois, tu feras partie de l'histoire.</p>
-  <p><a class="btn98" href="/jeu/">Entrer dans le jeu</a></p>
+  <p><b>Les Gars du Lux : L'affaire de la Gëlle Fra</b></p>
+  <p>Une journée tranquille au Lux ? Pas pour Steven et Un G. Une affaire mystérieuse les embarque à travers le pays, entre rencontres improbables et énigmes à résoudre. À toi de mener l'enquête... à leur façon.</p>
+  <p><b>Le jeu se prépare. Bientôt.</b> Petit pays, grande aventure.</p>
+  <p><a class="btn98" href="https://www.instagram.com/les_gars_du_lux/" target="_blank" rel="noopener">Suivre les nouvelles sur Instagram</a></p>
 </template>
 
 <script>
@@ -530,6 +531,8 @@
     b.addEventListener('click', function () { openPanel(b.dataset.panel, b); });
   });
   document.getElementById('close').addEventListener('click', closePanel);
+  var startPanel = location.hash.replace('#', '');
+  if (titles[startPanel]) setTimeout(function () { openPanel(startPanel, document.querySelector('[data-panel="' + startPanel + '"]')); }, reduce ? 0 : 1900);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
 
   // ---------- Haut-parleur : extraits des épisodes ----------
