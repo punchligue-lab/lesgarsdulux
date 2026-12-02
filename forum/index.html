@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Gars du Lux :: Forum</title>
+<meta name="description" content="Le forum officiel des Gars du Lux.">
+<style>
+  @font-face { font-family: "Hand2004"; src: url("/fonts/delius-unicase-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  body { margin: 0; padding: 10px; background: #e5e5e5; font: 11px Verdana, Arial, Helvetica, sans-serif; color: #000; }
+  a { color: #006699; text-decoration: none; }
+  a:hover { color: #dd6900; text-decoration: underline; }
+  :focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+  .wrap { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #98aab1; padding: 8px; }
+
+  /* Bandeau */
+  .head { display: flex; align-items: flex-end; gap: 14px; padding: 6px 8px 10px; border-bottom: 1px solid #98aab1; background: linear-gradient(#dfe5f4, #c9d2ea); }
+  .head .guys { display: flex; align-items: flex-end; height: 86px; }
+  .head .guys img { height: 86px; width: auto; }
+  .head .guys img + img { height: 81px; margin-left: -6px; }
+  .head h1 { margin: 0; font: 700 26px "Hand2004", "Comic Sans MS", cursive; letter-spacing: .12em; color: #1d2c78; text-transform: uppercase; }
+  .head p { margin: 2px 0 0; color: #3d4f8f; }
+  .topnav { margin-left: auto; text-align: right; line-height: 1.9; }
+  .topnav a { font-weight: bold; margin-left: 10px; }
+  .topnav .who { color: #333; }
+
+  .crumbs { margin: 10px 2px; font-weight: bold; font-size: 12px; }
+  .crumbs a { color: #006699; }
+
+  /* Tableaux façon années 2000 */
+  table.forum { width: 100%; border-collapse: separate; border-spacing: 1px; background: #98aab1; }
+  table.forum th {
+    background: #006699 linear-gradient(#2f87c2, #00578f); color: #ffa34f;
+    font: bold 11px Verdana, sans-serif; padding: 6px 4px; white-space: nowrap; text-align: center;
+  }
+  table.forum th.left { text-align: left; padding-left: 8px; }
+  table.forum td { padding: 6px; vertical-align: middle; }
+  .row1 { background: #efefef; }
+  .row2 { background: #dee3e7; }
+  .row3 { background: #d1d7dc; }
+  .cat { background: #c7d0d7 linear-gradient(#e3e9ee, #c2cbd2); font-weight: bold; color: #006699; padding: 6px 8px !important; }
+  .topictitle { font-weight: bold; font-size: 12px; }
+  .icon { width: 22px; text-align: center; }
+  .folder { display: inline-block; width: 15px; height: 12px; background: #f6d36b; border: 1px solid #a8841f; border-radius: 1px 3px 1px 1px; position: relative; top: 2px; }
+  .folder.hot { background: #ff9a3c; border-color: #b3530b; }
+  .small { font-size: 10px; color: #333; }
+  .center { text-align: center; }
+  .num { text-align: center; width: 70px; }
+  .last { width: 170px; text-align: center; font-size: 10px; }
+
+  /* Messages */
+  .post-author { width: 150px; vertical-align: top !important; }
+  .post-author b { font-size: 12px; }
+  .rank { display: block; color: #333; font-size: 10px; margin-top: 2px; }
+  .rank.admin { color: #c00; font-weight: bold; }
+  .post-meta { font-size: 10px; color: #333; border-bottom: 1px solid #98aab1; padding-bottom: 4px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 10px; }
+  .post-body { font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .del { background: none; border: 0; color: #006699; font: 10px Verdana, sans-serif; cursor: pointer; padding: 0; }
+  .del:hover { color: #dd6900; text-decoration: underline; }
+
+  /* Boutons et champs */
+  .btn {
+    font: bold 11px Verdana, sans-serif; color: #000; background: #fafafa linear-gradient(#ffffff, #dcdcdc);
+    border: 1px solid #000; padding: 3px 10px; cursor: pointer;
+  }
+  .btn.main { background: #ffd877 linear-gradient(#fff2c4, #f6c445); }
+  .btn:active { background: #ddd; }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin: 8px 2px; }
+  input[type=text], input[type=email], input[type=password], textarea {
+    font: 12px Verdana, sans-serif; border: 1px solid #000; padding: 3px; background: #fafafa; color: #000; width: 100%; box-sizing: border-box;
+  }
+  textarea { height: 140px; resize: vertical; }
+  .formtable td.label { width: 34%; font-weight: bold; vertical-align: top; }
+  .formtable .hint { font-weight: normal; font-size: 10px; color: #333; display: block; }
+  .msg { padding: 8px 10px; margin: 8px 2px; border: 1px solid #98aab1; background: #fffbe0; font-size: 11px; }
+  .msg.err { background: #ffe8e8; border-color: #c00; color: #900; }
+
+  .foot { margin-top: 10px; }
+  .copy { text-align: center; font-size: 10px; color: #444; margin: 10px 0 2px; }
+  .loading { padding: 20px; text-align: center; color: #333; }
+
+  @media (max-width: 640px) {
+    body { padding: 0; }
+    .wrap { border: 0; padding: 4px; }
+    .head { flex-wrap: wrap; }
+    .head .guys { height: 60px; }
+    .head .guys img { height: 60px; } .head .guys img + img { height: 56px; }
+    .head h1 { font-size: 19px; }
+    .topnav { margin-left: 0; width: 100%; text-align: left; }
+    .topnav a { margin: 0 10px 0 0; }
+    .hide-s { display: none; }
+    .post-author { width: 90px; }
+    .last { width: 100px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <a class="guys" href="/" title="Retour au site"><img src="/assets/steven-cut.webp" alt=""><img src="/assets/ung-cut.webp" alt=""></a>
+    <div>
+      <h1>Forum des Gars du Lux</h1>
+      <p>Le forum officiel. Parle de tout, du Lux et du reste.</p>
+    </div>
+    <div class="topnav" id="topnav"></div>
+  </div>
+
+  <div class="crumbs" id="crumbs"></div>
+  <div id="flash"></div>
+  <main id="view"><div class="loading">Chargement du forum...</div></main>
+
+  <table class="forum foot" id="stats">
+    <tr><th class="left">Qui est sur le forum ?</th></tr>
+    <tr><td class="row1 small" id="statsText">...</td></tr>
+  </table>
+  <p class="copy">Forum des Gars du Lux © 2004-2026 - <a href="/">Retour au site officiel</a></p>
+</div>
+
+<script src="/forum/supabase.js"></script>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://ljobxmgfrluhmdbufbtr.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_HxUXQG55mIaoKJu6HWS13w_oNWzxAqQ';
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  var view = document.getElementById('view');
+  var crumbs = document.getElementById('crumbs');
+  var flashBox = document.getElementById('flash');
+  var me = null; // { id, pseudo, is_admin }
+
+  // ---------- Outils ----------
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'class') e.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  var JOURS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+  var MOIS = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'];
+  function d2(n) { return (n < 10 ? '0' : '') + n; }
+  function fdate(s) {
+    var d = new Date(s);
+    return JOURS[d.getDay()] + ' ' + d2(d.getDate()) + ' ' + MOIS[d.getMonth()] + ' ' + d.getFullYear() + ' ' + d2(d.getHours()) + ':' + d2(d.getMinutes());
+  }
+  function fmonth(s) { var d = new Date(s); return MOIS[d.getMonth()] + ' ' + d.getFullYear(); }
+  var flashAt = 0;
+  function flash(text, err) {
+    flashAt = Date.now();
+    flashBox.innerHTML = '';
+    if (text) flashBox.appendChild(el('div', { class: 'msg' + (err ? ' err' : ''), role: err ? 'alert' : 'status', text: text }));
+  }
+  function frErr(e) {
+    var m = (e && (e.message || e.error_description)) || String(e);
+    if (/Invalid login credentials/i.test(m)) return 'Adresse mail ou mot de passe incorrect.';
+    if (/Email not confirmed/i.test(m)) return "Ton adresse mail n'est pas encore confirmée. Clique sur le lien reçu par mail.";
+    if (/already registered|already exists/i.test(m)) return 'Un compte existe déjà avec cette adresse mail.';
+    if (/Password should be/i.test(m)) return 'Le mot de passe doit faire au moins 6 caractères.';
+    if (/rate limit/i.test(m)) return 'Trop de tentatives. Réessaie dans quelques minutes.';
+    if (/Database error saving new user/i.test(m)) return 'Ce pseudo est déjà pris ou invalide.';
+    if (/char_length|check constraint/i.test(m)) return 'Le texte est trop court ou trop long.';
+    return 'Erreur : ' + m;
+  }
+  function table(headers, rows) {
+    var t = el('table', { class: 'forum' });
+    if (headers) t.appendChild(headers);
+    rows.forEach(function (r) { t.appendChild(r); });
+    return t;
+  }
+  function setCrumbs(parts) {
+    crumbs.innerHTML = '';
+    parts.forEach(function (p, i) {
+      if (i) crumbs.appendChild(document.createTextNode(' » '));
+      crumbs.appendChild(p.href ? el('a', { href: p.href, text: p.text }) : document.createTextNode(p.text));
+    });
+  }
+
+  // ---------- Session ----------
+  async function loadMe() {
+    var s = (await sb.auth.getSession()).data.session;
+    if (!s) { me = null; return; }
+    var r = await sb.from('profiles').select('id,pseudo,is_admin').eq('id', s.user.id).maybeSingle();
+    me = r.data || { id: s.user.id, pseudo: '?', is_admin: false };
+  }
+  function renderNav() {
+    var n = document.getElementById('topnav');
+    n.innerHTML = '';
+    n.appendChild(el('a', { href: '#index', text: 'Index du forum' }));
+    if (me) {
+      n.appendChild(el('br'));
+      n.appendChild(el('span', { class: 'who', text: 'Connecté : ' }));
+      n.appendChild(el('b', { text: me.pseudo }));
+      n.appendChild(document.createTextNode(' '));
+      n.appendChild(el('a', { href: '#', text: '[ Déconnexion ]', onclick: async function (e) { e.preventDefault(); await sb.auth.signOut(); me = null; renderNav(); flash('Tu es déconnecté. À plus !'); location.hash = '#index'; } }));
+    } else {
+      n.appendChild(el('a', { href: '#inscription', text: "S'inscrire" }));
+      n.appendChild(el('a', { href: '#connexion', text: 'Connexion' }));
+    }
+    n.appendChild(el('a', { href: '/', text: 'Le site' }));
+  }
+  async function renderStats() {
+    var r = await sb.rpc('forum_stats');
+    var s = r.data;
+    var box = document.getElementById('statsText');
+    if (!s) { box.textContent = 'Statistiques indisponibles.'; return; }
+    box.textContent = 'Nos membres ont posté un total de ' + s.posts + ' message' + (s.posts > 1 ? 's' : '') +
+      ' dans ' + s.topics + ' sujet' + (s.topics > 1 ? 's' : '') + '. Nous avons ' + s.members + ' membre' + (s.members > 1 ? 's' : '') + ' enregistré' + (s.members > 1 ? 's' : '') + '.' +
+      (s.newest ? " Bienvenue à notre dernier inscrit : " + s.newest + '.' : '');
+  }
+
+  // ---------- Index des sujets ----------
+  async function showIndex() {
+    setCrumbs([{ text: 'Index du forum' }]);
+    view.innerHTML = '<div class="loading">Chargement des sujets...</div>';
+    var r = await sb.from('topics')
+      .select('id,title,created_at,last_post_at,post_count,views,author:profiles!topics_author_id_fkey(pseudo),last:profiles!topics_last_post_author_fkey(pseudo)')
+      .order('last_post_at', { ascending: false }).limit(100);
+    view.innerHTML = '';
+    var bar = el('div', { class: 'bar' }, [
+      el('button', { class: 'btn main', type: 'button', text: 'Nouveau sujet', onclick: function () { location.hash = me ? '#nouveau' : '#connexion'; if (!me) flash('Connecte-toi ou inscris-toi pour créer un sujet.'); } }),
+      el('span', { class: 'small', text: 'Les sujets les plus récents en premier' })
+    ]);
+    view.appendChild(bar);
+    if (r.error) { flash(frErr(r.error), true); return; }
+    var head = el('tr', null, [
+      el('th', { colspan: '2', class: 'left', text: 'Sujets' }),
+      el('th', { class: 'hide-s', text: 'Auteur' }),
+      el('th', { text: 'Réponses' }),
+      el('th', { class: 'hide-s', text: 'Vues' }),
+      el('th', { text: 'Dernier message' })
+    ]);
+    var rows = [];
+    if (!r.data.length) {
+      rows.push(el('tr', null, [el('td', { colspan: '6', class: 'row1 center', text: "Aucun sujet pour l'instant. Lance le premier !" })]));
+    }
+    r.data.forEach(function (t, i) {
+      var replies = Math.max(0, t.post_count - 1);
+      rows.push(el('tr', null, [
+        el('td', { class: 'row1 icon' }, [el('span', { class: 'folder' + (replies >= 10 ? ' hot' : ''), title: replies >= 10 ? 'Sujet populaire' : 'Sujet' })]),
+        el('td', { class: 'row1' }, [el('a', { class: 'topictitle', href: '#sujet-' + t.id, text: t.title })]),
+        el('td', { class: 'row2 center hide-s', text: t.author ? t.author.pseudo : '?' }),
+        el('td', { class: 'row2 num', text: String(replies) }),
+        el('td', { class: 'row2 num hide-s', text: String(t.views) }),
+        el('td', { class: 'row3 last' }, [document.createTextNode(fdate(t.last_post_at)), el('br'), el('b', { text: t.last ? t.last.pseudo : '?' })])
+      ]));
+    });
+    view.appendChild(table(head, rows));
+    view.appendChild(el('div', { class: 'bar' }, [bar.firstChild.cloneNode(true)]));
+    view.lastChild.firstChild.addEventListener('click', function () { location.hash = me ? '#nouveau' : '#connexion'; });
+  }
+
+  // ---------- Un sujet ----------
+  async function showTopic(id) {
+    view.innerHTML = '<div class="loading">Chargement du sujet...</div>';
+    var t = await sb.from('topics').select('id,title,post_count').eq('id', id).maybeSingle();
+    if (t.error || !t.data) { setCrumbs([{ text: 'Index du forum', href: '#index' }]); view.innerHTML = ''; flash("Ce sujet n'existe pas ou a été supprimé.", true); return; }
+    sb.rpc('add_view', { p_topic: id }).then(function () {});
+    var topic = t.data;
+    setCrumbs([{ text: 'Index du forum', href: '#index' }, { text: topic.title }]);
+    var p = await sb.from('posts').select('id,body,created_at,author_id,author:profiles(pseudo,created_at,is_admin)').eq('topic_id', id).order('created_at', { ascending: true });
+    view.innerHTML = '';
+    if (p.error) { flash(frErr(p.error), true); return; }
+    var head = el('tr', null, [el('th', { class: 'left', text: 'Auteur' }), el('th', { class: 'left', text: topic.title })]);
+    var rows = [];
+    p.data.forEach(function (m, i) {
+      var cls = i % 2 ? 'row2' : 'row1';
+      var a = m.author || { pseudo: '?', created_at: m.created_at, is_admin: false };
+      var meta = el('div', { class: 'post-meta' }, [
+        el('span', { text: 'Posté le : ' + fdate(m.created_at) + (i === 0 ? '    Sujet : ' + topic.title : '') })
+      ]);
+      if (me && (me.id === m.author_id || me.is_admin)) {
+        meta.appendChild(el('button', { class: 'del', type: 'button', text: '[ supprimer ]', onclick: async function () {
+          if (this.dataset.armed !== '1') { this.dataset.armed = '1'; this.textContent = '[ confirmer la suppression ]'; return; }
+          var r = await sb.from('posts').delete().eq('id', m.id);
+          if (r.error) flash(frErr(r.error), true); else { flash('Message supprimé.'); showTopic(id); renderStats(); }
+        } }));
+      }
+      rows.push(el('tr', null, [
+        el('td', { class: cls + ' post-author' }, [
+          el('b', { text: a.pseudo }),
+          el('span', { class: 'rank' + (a.is_admin ? ' admin' : ''), text: a.is_admin ? 'Administrateur' : 'Membre' }),
+          el('span', { class: 'rank', text: 'Inscrit le : ' + fmonth(a.created_at) })
+        ]),
+        el('td', { class: cls }, [meta, el('div', { class: 'post-body', text: m.body })])
+      ]));
+    });
+    view.appendChild(table(head, rows));
+
+    if (me && me.is_admin) {
+      view.appendChild(el('div', { class: 'bar' }, [el('button', { class: 'btn', type: 'button', text: 'Supprimer tout le sujet (admin)', onclick: async function () {
+        if (this.dataset.armed !== '1') { this.dataset.armed = '1'; this.textContent = 'Clique encore pour supprimer le sujet et toutes ses réponses'; return; }
+        var r = await sb.from('topics').delete().eq('id', id);
+        if (r.error) flash(frErr(r.error), true); else { flash('Sujet supprimé.'); location.hash = '#index'; renderStats(); }
+      } })]));
+    }
+
+    // Répondre
+    if (me) {
+      var ta = el('textarea', { id: 'reply', maxlength: '5000', required: 'required' });
+      var form = el('form', { onsubmit: async function (e) {
+        e.preventDefault();
+        var body = ta.value.trim();
+        if (!body) { flash('Écris un message avant de répondre.', true); return; }
+        var btn = form.querySelector('button'); btn.disabled = true;
+        var r = await sb.from('posts').insert({ topic_id: id, author_id: me.id, body: body });
+        btn.disabled = false;
+        if (r.error) { flash(frErr(r.error), true); return; }
+        flash('Ta réponse est postée.');
+        showTopic(id); renderStats();
+      } }, [table(el('tr', null, [el('th', { class: 'left', colspan: '2', text: 'Répondre' })]), [
+        el('tr', null, [el('td', { class: 'row1 label' }, [el('label', { for: 'reply', text: 'Message' })]), el('td', { class: 'row2' }, [ta])]),
+        el('tr', null, [el('td', { class: 'cat center', colspan: '2' }, [el('button', { class: 'btn main', type: 'submit', text: 'Envoyer' })])])
+      ])]);
+      form.firstChild.classList.add('formtable');
+      view.appendChild(el('div', { style: 'margin-top:10px' }, [form]));
+    } else {
+      view.appendChild(el('div', { class: 'msg' }, [
+        document.createTextNode('Pour répondre, '), el('a', { href: '#connexion', text: 'connecte-toi' }),
+        document.createTextNode(' ou '), el('a', { href: '#inscription', text: 'inscris-toi' }), document.createTextNode('.')
+      ]));
+    }
+  }
+
+  // ---------- Nouveau sujet ----------
+  function showNew() {
+    setCrumbs([{ text: 'Index du forum', href: '#index' }, { text: 'Nouveau sujet' }]);
+    view.innerHTML = '';
+    if (!me) { flash('Connecte-toi pour créer un sujet.'); location.hash = '#connexion'; return; }
+    var ti = el('input', { type: 'text', id: 'nt-title', maxlength: '120', required: 'required' });
+    var ta = el('textarea', { id: 'nt-body', maxlength: '5000', required: 'required' });
+    var form = el('form', { onsubmit: async function (e) {
+      e.preventDefault();
+      if (ti.value.trim().length < 3) { flash('Le titre doit faire au moins 3 caractères.', true); return; }
+      if (!ta.value.trim()) { flash('Écris un message.', true); return; }
+      var btn = form.querySelector('button'); btn.disabled = true;
+      var r = await sb.rpc('create_topic', { p_title: ti.value.trim(), p_body: ta.value.trim() });
+      btn.disabled = false;
+      if (r.error) { flash(frErr(r.error), true); return; }
+      flash('Ton sujet est en ligne.');
+      renderStats();
+      location.hash = '#sujet-' + r.data;
+    } }, [table(el('tr', null, [el('th', { class: 'left', colspan: '2', text: 'Poster un nouveau sujet' })]), [
+      el('tr', null, [el('td', { class: 'row1 label' }, [el('label', { for: 'nt-title', text: 'Titre du sujet' })]), el('td', { class: 'row2' }, [ti])]),
+      el('tr', null, [el('td', { class: 'row1 label' }, [el('label', { for: 'nt-body', text: 'Message' })]), el('td', { class: 'row2' }, [ta])]),
+      el('tr', null, [el('td', { class: 'cat center', colspan: '2' }, [el('button', { class: 'btn main', type: 'submit', text: 'Envoyer' })])])
+    ])]);
+    form.firstChild.classList.add('formtable');
+    view.appendChild(form);
+    ti.focus();
+  }
+
+  // ---------- Inscription ----------
+  function showSignup() {
+    setCrumbs([{ text: 'Index du forum', href: '#index' }, { text: 'Inscription' }]);
+    view.innerHTML = '';
+    var em = el('input', { type: 'email', id: 'su-mail', autocomplete: 'email', required: 'required' });
+    var ps = el('input', { type: 'text', id: 'su-pseudo', maxlength: '20', autocomplete: 'nickname', required: 'required' });
+    var pw = el('input', { type: 'password', id: 'su-pass', autocomplete: 'new-password', minlength: '6', required: 'required' });
+    var form = el('form', { onsubmit: async function (e) {
+      e.preventDefault();
+      var pseudo = ps.value.trim();
+      if (!/^[A-Za-z0-9_\-.]{3,20}$/.test(pseudo)) { flash('Ton pseudo doit faire 3 à 20 caractères : lettres, chiffres, _ - ou . sans espace.', true); return; }
+      if (pw.value.length < 6) { flash('Le mot de passe doit faire au moins 6 caractères.', true); return; }
+      var btn = form.querySelector('button'); btn.disabled = true;
+      var free = await sb.rpc('pseudo_available', { p: pseudo });
+      if (free.data === false) { btn.disabled = false; flash('Ce pseudo est déjà pris. Choisis-en un autre.', true); return; }
+      var r = await sb.auth.signUp({ email: em.value.trim(), password: pw.value, options: { data: { pseudo: pseudo }, emailRedirectTo: location.origin + '/forum/' } });
+      btn.disabled = false;
+      if (r.error) { flash(frErr(r.error), true); return; }
+      if (r.data.session) {
+        await loadMe(); renderNav(); renderStats();
+        flash('Bienvenue sur le forum, ' + pseudo + ' !');
+        location.hash = '#index';
+      } else {
+        view.innerHTML = '';
+        flash('Presque fini ! Un mail de confirmation vient de partir vers ' + em.value.trim() + '. Clique sur le lien dedans, puis connecte-toi.');
+      }
+    } }, [table(el('tr', null, [el('th', { class: 'left', colspan: '2', text: 'Inscription' })]), [
+      el('tr', null, [el('td', { class: 'row1 label' }, [el('label', { for: 'su-pseudo', text: 'Pseudo' }), el('span', { class: 'hint', text: '3 à 20 caractères, sans espace' })]), el('td', { class: 'row2' }, [ps])]),
+      el('tr', null, [el('td', { class: 'row1 label' }, [el('label', { for: 'su-mail', text: 'Adresse mail' }), el('span', { class: 'hint', text: 'Elle ne sera jamais affichée' })]), el('td', { class: 'row2' }, [em])]),
+      el('tr', null, [el('td', { class: 'row1 label' }, [el('label', { for: 'su-pass', text: 'Mot de passe' }), el('span', { class: 'hint', text: '6 caractères minimum' })]), el('td', { class: 'row2' }, [pw])]),
+      el('tr', null, [el('td', { class: 'cat center', colspan: '2' }, [el('button', { class: 'btn main', type: 'submit', text: "S'inscrire" })])])
+    ])]);
+    form.firstChild.classList.add('formtable');
+    view.appendChild(form);
+    view.appendChild(el('p', { class: 'small' }, [document.createTextNode('Déjà inscrit ? '), el('a', { href: '#connexion', text: 'Connecte-toi' })]));
+    ps.focus();
+  }
+
+  // ---------- Connexion ----------
+  function showLogin() {
+    setCrumbs([{ text: 'Index du forum', href: '#index' }, { text: 'Connexion' }]);
+    view.innerHTML = '';
+    var em = el('input', { type: 'email', id: 'li-mail', autocomplete: 'email', required: 'required' });
+    var pw = el('input', { type: 'password', id: 'li-pass', autocomplete: 'current-password', required: 'required' });
+    var form = el('form', { onsubmit: async function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button'); btn.disabled = true;
+      var r = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value });
+      btn.disabled = false;
+      if (r.error) { flash(frErr(r.error), true); return; }
+      await loadMe(); renderNav();
+      flash('Content de te revoir, ' + me.pseudo + ' !');
+      location.hash = '#index';
+    } }, [table(el('tr', null, [el('th', { class: 'left', colspan: '2', text: 'Connexion' })]), [
+      el('tr', null, [el('td', { class: 'row1 label' }, [el('label', { for: 'li-mail', text: 'Adresse mail' })]), el('td', { class: 'row2' }, [em])]),
+      el('tr', null, [el('td', { class: 'row1 label' }, [el('label', { for: 'li-pass', text: 'Mot de passe' })]), el('td', { class: 'row2' }, [pw])]),
+      el('tr', null, [el('td', { class: 'cat center', colspan: '2' }, [el('button', { class: 'btn main', type: 'submit', text: 'Connexion' })])])
+    ])]);
+    form.firstChild.classList.add('formtable');
+    view.appendChild(form);
+    view.appendChild(el('p', { class: 'small' }, [document.createTextNode('Pas encore de compte ? '), el('a', { href: '#inscription', text: 'Inscris-toi' })]));
+    em.focus();
+  }
+
+  // ---------- Navigation ----------
+  async function route() {
+    var h = location.hash.replace('#', '');
+    if (/access_token|error_description|type=signup/.test(h)) return; // retour du lien de confirmation
+    if (h !== 'index' && h !== '') window.scrollTo(0, 0);
+    var m = h.match(/^sujet-(\d+)$/);
+    if (m) return showTopic(Number(m[1]));
+    if (h === 'nouveau') return showNew();
+    if (h === 'inscription') return showSignup();
+    if (h === 'connexion') return showLogin();
+    return showIndex();
+  }
+  window.addEventListener('hashchange', function () { if (Date.now() - flashAt > 1000) flashBox.innerHTML = ''; route(); });
+
+  sb.auth.onAuthStateChange(function (ev) {
+    if (ev === 'SIGNED_IN' && /access_token/.test(location.hash)) {
+      loadMe().then(function () { renderNav(); flash('Ton adresse est confirmée. Bienvenue sur le forum !'); history.replaceState(null, '', location.pathname + '#index'); route(); });
+    }
+  });
+
+  (async function start() {
+    try { await loadMe(); } catch (e) { me = null; }
+    renderNav();
+    renderStats();
+    route();
+  })();
+})();
+</script>
+</body>
+</html>
