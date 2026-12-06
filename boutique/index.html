@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Les Gars du Lux :: Le Store</title>
 <meta name="description" content="La boutique officielle des Gars du Lux : t-shirts, hoodies, mugs et stickers avec Steven et Un G.">
+<link rel="stylesheet" href="/assets/retro98.css">
 <style>
-  @font-face { font-family: "Hand2004"; src: url("/fonts/delius-unicase-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
   body { margin: 0; padding: 10px; background: #e5e5e5; font: 11px Verdana, Arial, Helvetica, sans-serif; color: #000; }
   a { color: #006699; text-decoration: none; }
   a:hover { color: #dd6900; text-decoration: underline; }
@@ -75,10 +75,39 @@
     .pic { width: 64px; } .pic img { max-width: 58px; max-height: 80px; }
     .price, .buy { width: auto; }
   }
+
+  /* ---- Habillage 98 ---- */
+  body { background: var(--desk); font-family: var(--ui); padding: 14px 10px; }
+  .wrap { background: var(--face); border: 0; padding: 3px; box-shadow: inset -1px -1px var(--dark), inset 1px 1px var(--lite), inset -2px -2px var(--shade), inset 2px 2px var(--hi), 4px 4px 0 rgba(0,0,0,.3); }
+  .wrap > .w98-title { margin-bottom: 2px; }
+  .inner { background: #fff; padding: 10px; box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--shade), inset -2px -2px var(--lite), inset 2px 2px var(--dark); }
+  .head { background: #c0c0c0; border: 0; box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--shade); }
+  .head h1 { font: italic bold 30px "Times New Roman", Times, serif; letter-spacing: 0; text-transform: none; color: #000080; }
+  .head p { color: #000; font-family: var(--ui); }
+  .topnav a { color: #000080; }
+  table.shop th, table.forum th { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 11px var(--ui); }
+  table.shop, table.forum { background: #808080; }
+  .cat { background: #c0c0c0 !important; color: #000080; box-shadow: inset -1px -1px #808080, inset 1px 1px #fff; }
+  a { color: #0000ee; }
+  a:hover { color: #c00; }
+  .name a { color: #000; }
+  .btn, .btn.main {
+    font: 11px var(--ui); color: #000; background: var(--face); border: 0; padding: 5px 12px; min-width: 75px; text-align: center; border-radius: 0;
+    box-shadow: inset -1px -1px var(--dark), inset 1px 1px var(--hi), inset -2px -2px var(--shade), inset 2px 2px var(--lite);
+  }
+  .btn.main { font-weight: bold; outline: 1px solid #000; }
+  .btn:hover { background: var(--face); color: #000; text-decoration: none; }
+  .btn:active { background: var(--face); box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--dark), inset -2px -2px var(--lite), inset 2px 2px var(--shade); }
+  input[type=text], input[type=email], input[type=password], textarea { border: 0; background: #fff; font-family: var(--ui); box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--shade), inset -2px -2px var(--lite), inset 2px 2px var(--dark); padding: 4px 5px; }
+  .msg { background: #ffffe1; border: 1px solid #000; }
+  .copy { color: #000; }
+  @media (max-width: 640px) { body { padding: 0 0 4px; } .wrap { padding: 3px; } .head h1 { font-size: 22px; } .inner { padding: 4px; } }
 </style>
 </head>
-<body>
+<body data-job="Le Store - Les Gars du Lux">
 <div class="wrap">
+<div class="w98-title"><img class="ico" src="/assets/steven-yeux.webp" alt=""><span class="txt">Le Store - Les Gars du Lux</span><span class="ctl" aria-hidden="true"><button type="button" tabindex="-1">_</button><button type="button" tabindex="-1">&#9633;</button><a href="/" tabindex="-1">&times;</a></span></div>
+<div class="inner">
   <div class="head">
     <a class="guys" href="/" title="Retour au site"><img src="/assets/steven-yeux.webp" alt="Steven"><img src="/assets/ung-yeux.webp" alt="Un G"></a>
     <div>
@@ -142,5 +171,8 @@
 
   <p class="copy">Les Gars du Lux © 2004-2026 - <a href="/">Retour au site officiel</a></p>
 </div>
+<div class="w98-status"><span>Terminé</span><span>Zone : Internet</span></div>
+</div>
+<script src="/assets/retro98.js"></script>
 </body>
 </html>
