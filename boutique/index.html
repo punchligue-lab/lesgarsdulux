@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Gars du Lux :: La Boutique</title>
+<meta name="description" content="La boutique officielle des Gars du Lux : t-shirts, hoodies, mugs et stickers avec Steven et Un G.">
+<style>
+  @font-face { font-family: "Hand2004"; src: url("/fonts/delius-unicase-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  body { margin: 0; padding: 10px; background: #e5e5e5; font: 11px Verdana, Arial, Helvetica, sans-serif; color: #000; }
+  a { color: #006699; text-decoration: none; }
+  a:hover { color: #dd6900; text-decoration: underline; }
+  :focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+  .wrap { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #98aab1; padding: 8px; }
+
+  .head { display: flex; align-items: flex-end; gap: 14px; padding: 6px 8px 10px; border-bottom: 1px solid #98aab1; background: linear-gradient(#dfe5f4, #c9d2ea); }
+  .head .guys { display: flex; align-items: flex-end; height: 86px; }
+  .head .guys img { height: 86px; width: auto; }
+  .head .guys img + img { height: 81px; margin-left: -6px; }
+  .head h1 { margin: 0; font: 700 26px "Hand2004", "Comic Sans MS", cursive; letter-spacing: .12em; color: #1d2c78; text-transform: uppercase; }
+  .head p { margin: 2px 0 0; color: #3d4f8f; }
+  .topnav { margin-left: auto; text-align: right; line-height: 1.9; }
+  .topnav a { font-weight: bold; margin-left: 10px; }
+
+  .crumbs { margin: 10px 2px; font-weight: bold; font-size: 12px; }
+
+  .msg { padding: 8px 10px; margin: 8px 2px; border: 1px solid #98aab1; background: #fffbe0; font-size: 11px; }
+  .msg b { color: #b3262b; }
+
+  table.shop { width: 100%; border-collapse: separate; border-spacing: 1px; background: #98aab1; margin-bottom: 10px; }
+  table.shop th {
+    background: #006699 linear-gradient(#2f87c2, #00578f); color: #ffa34f;
+    font: bold 11px Verdana, sans-serif; padding: 6px 4px; white-space: nowrap; text-align: center;
+  }
+  table.shop th.left { text-align: left; padding-left: 8px; }
+  table.shop td { padding: 8px; vertical-align: middle; }
+  .row1 { background: #efefef; }
+  .row2 { background: #dee3e7; }
+  .cat { background: #c7d0d7 linear-gradient(#e3e9ee, #c2cbd2); font-weight: bold; color: #006699; padding: 6px 8px !important; }
+  .cat .new { color: #b3262b; }
+  .pic { width: 92px; text-align: center; }
+  .pic img { display: block; margin: 0 auto; max-width: 84px; max-height: 110px; border: 1px solid #98aab1; background: #fff; }
+  .name { font-weight: bold; font-size: 12px; }
+  .desc { color: #333; margin-top: 3px; }
+  .price { width: 110px; text-align: center; font-weight: bold; font-size: 12px; white-space: nowrap; }
+  .price small { display: block; font-weight: normal; font-size: 10px; color: #444; }
+  .buy { width: 110px; text-align: center; }
+
+  .btn {
+    display: inline-block; font: bold 11px Verdana, sans-serif; color: #000; background: #ffd877 linear-gradient(#fff2c4, #f6c445);
+    border: 1px solid #000; padding: 4px 10px; cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  .btn:hover { color: #000; text-decoration: none; background: #ffe9a6; }
+  .btn:active { background: #e8c24a; }
+
+  .plaids { display: flex; gap: 8px; }
+  .plaids img { width: 70px; height: 70px; border: 1px solid #98aab1; display: block; }
+
+  .copy { text-align: center; font-size: 10px; color: #444; margin: 8px 0 2px; }
+
+  @media (max-width: 640px) {
+    body { padding: 0; }
+    .wrap { border: 0; padding: 4px; }
+    .head { flex-wrap: wrap; }
+    .head .guys { height: 60px; }
+    .head .guys img { height: 60px; } .head .guys img + img { height: 56px; }
+    .head h1 { font-size: 19px; }
+    .topnav { margin-left: 0; width: 100%; text-align: left; }
+    .topnav a { margin: 0 10px 0 0; }
+    .hide-s { display: none; }
+    .pic { width: 64px; } .pic img { max-width: 58px; max-height: 80px; }
+    .price, .buy { width: auto; }
+    .plaids img { width: 52px; height: 52px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <a class="guys" href="/" title="Retour au site"><img src="/assets/steven-yeux.webp" alt="Steven"><img src="/assets/ung-yeux.webp" alt="Un G"></a>
+    <div>
+      <h1>La Boutique</h1>
+      <p>Les vrais fans portent Steven et Un G.</p>
+    </div>
+    <div class="topnav"><a href="/">Le site</a><a href="/forum/">Le forum</a></div>
+  </div>
+
+  <div class="crumbs"><a href="/">Les Gars du Lux</a> &raquo; La Boutique</div>
+
+  <div class="msg">
+    Tout est imprimé à la commande en Europe, puis envoyé chez toi. Le paiement se fait sur notre boutique en ligne (carte, Apple Pay, Google Pay).
+    <br><b>Pour Noël :</b> commande avant le 12 décembre.
+  </div>
+
+  <table class="shop">
+    <tr><th colspan="2" class="left">Article</th><th class="hide-s">Prix</th><th>&nbsp;</th></tr>
+
+    <tr><td colspan="4" class="cat"><span class="new">NOUVEAU !</span> Édition Noël</td></tr>
+    <tr>
+      <td class="row1 pic"><img src="/assets/boutique/lgdl-noel-mini.webp" alt="Steven et Un G en bonnet de Noël" width="84" height="110" loading="lazy"></td>
+      <td class="row1"><div class="name">T-shirt Les Gars du Lux, édition Noël</div><div class="desc">Steven et Un G en bonnet de Noël. Blanc ou gris chiné, du XS au 4XL.</div></td>
+      <td class="row1 price hide-s">29,99 $<small>env. 26 €</small></td>
+      <td class="row1 buy"><a class="btn" href="https://les-gars-du-lux.printify.me/products" target="_blank" rel="noopener">Commander</a></td>
+    </tr>
+    <tr>
+      <td class="row2 pic"><img src="/assets/boutique/lgdl-noel-mini.webp" alt="Steven et Un G en bonnet de Noël" width="84" height="110" loading="lazy"></td>
+      <td class="row2"><div class="name">Hoodie Les Gars du Lux, édition Noël</div><div class="desc">Le sweat à capuche bien chaud, blanc ou gris chiné, du S au 5XL.</div></td>
+      <td class="row2 price hide-s">49,99 $<small>env. 43 €</small></td>
+      <td class="row2 buy"><a class="btn" href="https://les-gars-du-lux.printify.me/products" target="_blank" rel="noopener">Commander</a></td>
+    </tr>
+
+    <tr><td colspan="4" class="cat">La collection Steven et Un G</td></tr>
+    <tr>
+      <td class="row1 pic"><img src="/assets/boutique/lgdl-classique-mini.webp" alt="Steven et Un G" width="82" height="110" loading="lazy"></td>
+      <td class="row1"><div class="name">T-shirt Les Gars du Lux</div><div class="desc">Steven et Un G sur la poitrine. Blanc ou gris chiné, du XS au 4XL.</div></td>
+      <td class="row1 price hide-s">29,99 $<small>env. 26 €</small></td>
+      <td class="row1 buy"><a class="btn" href="https://les-gars-du-lux.printify.me/products" target="_blank" rel="noopener">Commander</a></td>
+    </tr>
+    <tr>
+      <td class="row2 pic"><img src="/assets/boutique/lgdl-classique-mini.webp" alt="Steven et Un G" width="82" height="110" loading="lazy"></td>
+      <td class="row2"><div class="name">Hoodie Les Gars du Lux</div><div class="desc">Molleton épais, blanc ou gris chiné, du S au 5XL.</div></td>
+      <td class="row2 price hide-s">49,99 $<small>env. 43 €</small></td>
+      <td class="row2 buy"><a class="btn" href="https://les-gars-du-lux.printify.me/products" target="_blank" rel="noopener">Commander</a></td>
+    </tr>
+    <tr>
+      <td class="row1 pic"><img src="/assets/boutique/lgdl-classique-mini.webp" alt="Steven et Un G" width="82" height="110" loading="lazy"></td>
+      <td class="row1"><div class="name">Mug Les Gars du Lux</div><div class="desc">Les gars des deux côtés du mug, pour les droitiers comme les gauchers. 33 cl.</div></td>
+      <td class="row1 price hide-s">17,99 $<small>env. 16 €</small></td>
+      <td class="row1 buy"><a class="btn" href="https://les-gars-du-lux.printify.me/products" target="_blank" rel="noopener">Commander</a></td>
+    </tr>
+    <tr>
+      <td class="row2 pic"><img src="/assets/boutique/lgdl-classique-mini.webp" alt="Steven et Un G" width="82" height="110" loading="lazy"></td>
+      <td class="row2"><div class="name">Sticker Les Gars du Lux</div><div class="desc">Sticker vinyle, 9 cm ou 13 cm. Pour l'ordi, la gourde ou le frigo.</div></td>
+      <td class="row2 price hide-s">6,99 $<small>env. 6 €</small></td>
+      <td class="row2 buy"><a class="btn" href="https://les-gars-du-lux.printify.me/products" target="_blank" rel="noopener">Commander</a></td>
+    </tr>
+
+    <tr><td colspan="4" class="cat">Aussi chez nous : les plaids Hiver Doux</td></tr>
+    <tr>
+      <td class="row1" colspan="2">
+        <div class="plaids">
+          <img src="/assets/boutique/plaid-nordique-mini.webp" alt="Plaid Nordique" width="70" height="70" loading="lazy">
+          <img src="/assets/boutique/plaid-sapins-mini.webp" alt="Plaid Sapins" width="70" height="70" loading="lazy">
+          <img src="/assets/boutique/plaid-flocons-mini.webp" alt="Plaid Flocons" width="70" height="70" loading="lazy">
+        </div>
+        <div class="desc">Trois plaids sherpa pour l'hiver : Nordique, Sapins et Flocons. 127 × 152 cm.</div>
+      </td>
+      <td class="row1 price hide-s">45,99 $<small>env. 40 €</small></td>
+      <td class="row1 buy"><a class="btn" href="https://hiver-doux.printify.me/products" target="_blank" rel="noopener">Voir les plaids</a></td>
+    </tr>
+  </table>
+
+  <p class="copy">Les Gars du Lux © 2004-2026 - <a href="/">Retour au site officiel</a></p>
+</div>
+</body>
+</html>
